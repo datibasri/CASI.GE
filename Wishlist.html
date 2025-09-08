@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASY</title>
+  <link rel="stylesheet" href="./dist/output.css">
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+    .hidden { display: none; }
+    .sidebar {
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="font-sans">
+
+
+<div class="fixed top-0 left-0 w-full bg-red-100 text-red-700 text-center py-2 text-sm z-50 shadow-md">
+  🚴 უფასო მიწოდება 80 ₾-დან ზევით შეკვეთაზე
+</div>
+
+
+  <div class="bg-black text-white flex justify-end items-center px-6 py-2 text-sm">
+    <a href="#" class="mr-4">English</a>
+    <a href="#" class="flex items-center">
+      <img src="https://flagcdn.com/w20/ge.png" alt="GEL" class="w-5 h-5 mr-1">
+      GEL
+    </a>
+  </div>
+
+  <header class="bg-white flex justify-between items-center px-6 py-4 shadow">
+    <div class="bg-pink-400 text-white font-extrabold text-2xl px-2 py-1">
+        CASY
+    </div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<nav class="text-gray-700 text-sm relative" x-data="{ open: false }">
+
+  <a href="#" 
+     class="mx-3 flex items-center transition hover:text-pink-500"
+     @mouseenter="open = true" 
+     @mouseleave="open = false">
+    📱 აიფონის ქეისები • iPhone Cases
+  </a>
+
+  <div x-show="open" 
+       @mouseenter="open = true" 
+       @mouseleave="open = false"
+       class="absolute left-0 mt-2 w-56 bg-white shadow-lg rounded-lg p-3 text-gray-700 z-50"
+       x-transition>
+    <ul class="space-y-2">
+      <li><a href="#" class="block hover:text-pink-500">iPhone 15-ის ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 15 Pro-ს ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 15 Pro Max-ის ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 14-ის ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 14 Pro-ს ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 14 Pro Max-ის ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 13-ის ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 13 Pro-ს ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 13 Pro Max-ის ქეისი</a></li>
+      <li><a href="#" class="block hover:text-pink-500">iPhone 12-ის ქეისი</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<div class="flex items-center space-x-6 text-gray-600 text-lg">
+
+
+
+
+<!-- Search Button -->
+<button onclick="openSidebar('searchSidebar')" 
+        class="transition transform hover:-translate-y-0.5 hover:text-pink-500">
+  <svg xmlns="http://www.w3.org/2000/svg" 
+       class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+          d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+  </svg>
+</button>
+
+<!-- User Button -->
+<button onclick="openSidebar('userSidebar')" 
+        class="transition transform hover:-translate-y-0.5 hover:text-pink-500">
+  <svg xmlns="http://www.w3.org/2000/svg" 
+       class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+          d="M5.5 20a6.5 6.5 0 0113 0M12 12a4 4 0 100-8 4 4 0 000 8z" />
+  </svg>
+</button>
+
+<!-- Overlay -->
+<div id="overlay" 
+     class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-30"
+     onclick="closeSidebar()">
+</div>
+
+<!-- Search Sidebar -->
+<div id="searchSidebar" class="sidebar fixed top-0 right-0 h-full w-[300px] bg-white shadow-lg z-40">
+  <div class="p-4 space-y-4">
+
+    <!-- Categories -->
+    <div class="mt-12">
+      <label for="categories" class="block text-sm font-semibold mb-1">All Categories</label>
+      <select id="categories" 
+              class="w-full border border-gray-300 rounded-full px-3 py-2 text-base focus:outline-none focus:ring">
+        <option>All Categories</option>
+        <option>iPhone Case</option>
+      </select>
+    </div>
+
+    <!-- Search -->
+    <div>
+      <label for="search" class="block text-sm font-semibold mb-1">Search</label>
+      <input id="search" type="text" placeholder="მოძებნე..." 
+             class="w-full border border-gray-300 rounded-full px-3 py-2 text-base focus:outline-none focus:ring">
+    </div>
+
+    <!-- Quick search -->
+    <div>
+      <p class="text-sm font-semibold mb-1">Quick search:</p>
+      <div class="flex flex-wrap text-xs">
+       <span class="px-2 py-1">სიყვარული, ბედნიერება, მთვარე</span>
+      </div>
+    </div>
+
+    <!-- Inspiration -->
+    <div class="border-t border-b border-gray-300 py-2">
+      <p class="text-sm font-semibold text-gray-700">Need some inspiration?</p>
+    </div>
+
+    <!-- Products -->
+    <div class="flex items-center space-x-4 p-2 bg-white rounded shadow-sm w-[300px]">
+      <img src="ur-sexy-casy-keisi.webp" alt="UR SEXY" class="w-16 h-16 object-cover rounded">
+      <div class="flex flex-col">
+        <span class="font-semibold text-gray-800 text-sm">UR SEXY 🔥</span>
+        <div class="mt-1 text-sm">
+          <span class="line-through text-gray-400 mr-2">45.00 ₾</span>
+          <span class="text-red-500 font-bold">19.99 ₾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-4 p-2 bg-white rounded shadow-sm w-[300px]">
+      <img src="igriale-okro-casy-keisi-2.webp" alt="🤘იგრიალე ოქრო" class="w-16 h-16 object-cover rounded">
+      <div class="flex flex-col">
+        <span class="font-semibold text-gray-800 text-sm">🤘იგრიალე ოქრო</span>
+        <div class="mt-1 text-sm">
+          <span class="line-through text-gray-400 mr-2">45.00 ₾</span>
+          <span class="text-red-500 font-bold">19.99 ₾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-b border-gray-300 py-2">
+      <p class="text-black-300 font-bold hover:text-pink-500">view All</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- User/Profile Sidebar -->
+<div id="userSidebar" class="sidebar fixed top-0 right-0 h-full w-[300px] bg-white shadow-lg z-40 p-4 space-y-4">
+  
+
+  <!-- Login Form -->
+  <div class="space-y-4">
+    <!-- Email -->
+    <div class="mt-12">
+      <label for="email" class="block text-sm font-semibold mb-1">Email</label>
+      <input type="email" id="email" placeholder="Enter your email"
+             class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-pink-400">
+    </div>
+
+    <!-- Password -->
+    <div>
+      <label for="password" class="block text-sm font-semibold mb-1">Password</label>
+      <input type="password" id="password" placeholder="Enter your password"
+             class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-pink-400">
+    </div>
+
+    <!-- Forgot Password -->
+    <div class="text-sm">
+      <a href="#" class="text-gray-500 hover:text-pink-500 hover:underline">Forgot your password?</a>
+    </div>
+
+    <!-- Sign In Button -->
+    <button class="w-full bg-pink-500 text-white font-bold py-2 rounded hover:bg-pink-600 transition">
+      Sign In
+    </button>
+     <a href="#" class="text-gray-500 hover:text-pink-500 hover:underline">New customer? Create your account</a>
+  </div>
+
+</div>
+
+
+<script>
+function openSidebar(sidebarId) {
+  document.getElementById(sidebarId).classList.add('open');
+  document.getElementById('overlay').classList.remove('hidden');
+}
+
+function closeSidebar() {
+  const sidebars = document.querySelectorAll('.sidebar');
+  sidebars.forEach(sb => sb.classList.remove('open'));
+  document.getElementById('overlay').classList.add('hidden');
+}
+</script>
+
+
+
+  <button class="transition transform hover:-translate-y-0.5 hover:text-pink-500">
+    <svg xmlns="http://www.w3.org/2000/svg" 
+         class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 
+               7.636l1.318-1.318a4.5 4.5 0 116.364 
+               6.364L12 21.364l-7.682-7.682a4.5 
+               4.5 0 010-6.364z" />
+    </svg>
+  </button>
+
+  <div class="flex items-center space-x-2 cursor-pointer 
+              transition transform hover:-translate-y-0.5 hover:text-pink-500">
+    <svg xmlns="http://www.w3.org/2000/svg" 
+         class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 
+               2.7A1 1 0 007 17h12m-5 4a1 1 0 
+               100-2 1 1 0 000 2zm-6 0a1 1 0 
+               100-2 1 1 0 000 2z" />
+    </svg>
+    <span class="text-sm">0 (0.00 ₾)</span>
+  </div>
+
+</div>
+</header>
+
+<!-- Wishlist Section -->
+<div class="w-full bg-gray-600 py-10 flex justify-center">
+  <h1 class="text-white text-2xl font-extrabold text-center">
+    Wishlist
+  </h1>
+</div>
+
+<div class="flex flex-col items-center justify-start min-h-screen pt-32 space-y-6">
+  <!-- დიდი გულით იკონა -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-32 h-32 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </svg>
+
+  <h1 class="text-gray-300 text-5xl font-bold text-center">
+    Wishlist is empty.
+  </h1>
+  <p class="text-gray-400 text-center max-w-md">
+    You don't have any products in the wishlist yet.<br>
+    You will find a lot of interesting products on our "Shop" page.
+  </p>
+</div>
+
+</body>
+</html>
